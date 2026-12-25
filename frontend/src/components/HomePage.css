@@ -68,6 +68,7 @@ header .logo{color:#fff}
 #apply{position:absolute;right:10%;top:50%;translate:0 -45%;width:min(330px,90%);z-index:2}
 #form{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#fff;padding:24px;border-radius:8px;text-align:center}
 .full,#form h3{grid-column:1/-1}
+.form-logo{width:120px;margin:0 auto 12px;display:block}
 #form h3{font:700 .95rem Poppins,sans-serif;color:#111}
 #form h3 span{display:block;font-weight:400;font-size:.8rem}
 #form input,#form select{font-size:.7rem;height:36px}

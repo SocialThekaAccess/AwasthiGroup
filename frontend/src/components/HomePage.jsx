@@ -682,6 +682,7 @@ export default function HomePage() {
     <div className="popbox">
       <button type="button" className="popclose" aria-label="Close" onClick={() => setPopup(false)}>×</button>
       <form id="form" onSubmit={submit}>
+        <img src={logo} alt="Awasthi Group" className="form-logo" />
         <h3><span>APPLY TODAY FOR</span>AWASTHI GROUP PROGRAMS</h3>
         <input required placeholder="STUDENT NAME" aria-label="Student name" />
         <input required type="email" placeholder="STUDENT EMAIL ID" aria-label="Email" />
