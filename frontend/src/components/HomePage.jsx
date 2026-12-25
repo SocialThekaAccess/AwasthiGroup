@@ -42,13 +42,14 @@ const menus = [
   ['Research & Innovation', '#research', ['Innovation Centre', 'Advanced Labs']]
 ];
 
-const voices = [
-  ['Riya Sharma, BAMS', 'Awasthi has given me the right platform to grow and achieve my dreams.'],
-  ['Aman Verma, LL.B', 'Excellent faculty, modern campus and great placement opportunities.'],
-  ['Priya Singh, B.Sc Nursing', 'A truly enriching experience that helped me build a successful career.']
-];
-
 const courses = { Ayurveda: ['BAMS'], Law: ['LL.B', 'B.A. LL.B'], Nursing: ['GNM', 'B.Sc Nursing', 'Post Basic B.Sc Nursing'], Pharmacy: ['Diploma in Veterinary Pharmacy'] };
+
+const programs = [
+  ['Ayurveda', awasthiAyurveda, 'Traditional medical sciences combining holistic health practices with modern scientific methods.', ['BAMS']],
+  ['Law', awasthiLaw, 'Legal education covering constitutional, corporate and criminal law.', ['LL.B', 'B.A. LL.B']],
+  ['Nursing', awasthiNursing, 'Healthcare programmes focused on clinical excellence and modern nursing practice.', ['GNM', 'B.Sc Nursing', 'Post Basic B.Sc Nursing']],
+  ['Pharmacy', awasthiPharmacy, 'Pharmacological studies focused on medicines and research.', ['Diploma in Veterinary Pharmacy']],
+];
 
 const experiences = [
   ['Friendly Campus', 'Study groups and friendships in green surroundings.', campusLife],
@@ -310,21 +311,22 @@ function Research() {
   );
 }
 
-// ===== Legacy section: asli naam, photo aur khabar yahan bharo =====
-const achievements = [
-  [placement, 'Student achievement headline', 'Sample text: student ka naam, course aur uplabdhi yahan likho.'],
-  [researchLabs, 'Research achievement headline', 'Sample text: project ya research ki jaankari yahan likho.'],
-  [campusLife, 'Sports achievement headline', 'Sample text: competition aur medal ki jaankari yahan likho.'],
-];
-const alumni = [
-  ['Alumni Name 1', 'Designation, Organisation', campusLife],
-  ['Alumni Name 2', 'Designation, Organisation', academicPrograms],
-  ['Alumni Name 3', 'Designation, Organisation', studentss],
+// ===== Legacy section: photo, heading aur text yahan badlo =====
+const stories = [
+  [researchLabs, 'Learning', 'Hands-on Practice in Our Advanced Labs', 'Practical learning with experiments that prepare students for real work.'],
+  [academicPrograms, 'Academics', 'Programmes Connected with Industry Needs', 'Ayurveda, Law, Nursing and Pharmacy, taught with a career focus.'],
+  [campusLife, 'Campus Life', 'A Friendly Campus to Learn and Grow', 'Study groups, sports and cultural events in green surroundings.'],
 ];
 const events = [
-  ['Admissions', 'Admissions 2027 are now open', college],
-  ['Campus', 'Life beyond the classroom', campusLife],
-  ['Learning', 'Hands-on training in our labs', researchLabs],
+  ['Admissions 2027', 'Admissions are now open. Register today', college, '#apply'],
+  ['Placements', 'Campus Placement Drive with leading hospitals', placement, '#placements'],
+  ['Campus Life', 'Life beyond the classroom', campusLife, '#global'],
+];
+const facts = [
+  [25, '+', 'Years', 'of academic excellence'],
+  [10000, '+', 'Students', 'learning and growing'],
+  [100, '+', 'Faculty', 'experienced mentors'],
+  [100, '%', 'Support', 'for placements'],
 ];
 
 // Apne aap badalne wala slider
@@ -345,13 +347,23 @@ const Arrows = ({ move, label }) => (
   </div>
 );
 
+// Sliding track: pehli slide aakhir mein dobara, taaki side mein agla card dikhta rahe
+function Track({ index, items, render, className }) {
+  return (
+    <div className={`lg-window ${className}`}>
+      <div className="lg-track" style={{ '--i': index }}>
+        {[...items, items[0]].map((item, n) => (
+          <div className="lg-slide" key={n} aria-hidden={n !== index}>{render(item)}</div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Legacy() {
-  const [a, moveA] = useCycle(achievements.length, 4000);
-  const [p, moveP] = useCycle(alumni.length, 3500);
-  const [e, moveE] = useCycle(events.length, 4500);
-  const [photo, title, text] = achievements[a];
-  const [name, role, face] = alumni[p];
-  const [tag, headline, cover] = events[e];
+  const [a, moveA] = useCycle(stories.length, 4500);
+  const [p, moveP] = useCycle(placed.length, 3500);
+  const [e, moveE] = useCycle(events.length, 5000);
 
   return (
     <section className="legacy" aria-label="Our legacy">
@@ -359,26 +371,43 @@ function Legacy() {
         <div className="lg-left">
           <h2>A Legacy of Learning, Healing and Leadership</h2>
           <div className="lg-stats">
-            <div><Counter end={25} suffix="+" /><span>Years of Excellence</span></div>
-            <div><Counter end={10000} suffix="+" /><span>Happy Students</span></div>
-            <div><Counter end={100} suffix="+" /><span>Expert Faculty</span></div>
-            <div><Counter end={100} suffix="%" /><span>Placement Support</span></div>
+            {facts.map(([end, suffix, title, text]) => (
+              <div key={title}><Counter end={end} suffix={suffix} /><strong>{title}</strong><span>{text}</span></div>
+            ))}
           </div>
         </div>
         <div className="lg-story">
-          <div key={photo} className="lg-photo lg-anim" style={img(photo)}>Achievement</div>
-          <Arrows move={moveA} label="achievement" />
-          <div key={title} className="lg-news lg-anim"><h3>{title}</h3><p>{text}</p></div>
+          <Track className="lg-photos" index={a} items={stories} render={([photo, tag]) => (
+            <div className="lg-photo" style={img(photo)}>{tag}</div>
+          )} />
+          <div className="lg-under">
+            <Arrows move={moveA} label="story" />
+            <Track className="lg-newswrap" index={a} items={stories} render={([, , title, text]) => (
+              <div className="lg-news"><h3>{title}</h3><p>{text}</p></div>
+            )} />
+          </div>
         </div>
       </div>
+
       <div className="lg-side">
-        <div className="lg-box lg-person">
-          <div><div key={name} className="lg-anim"><h3>{name}</h3><p>{role}</p></div><Arrows move={moveP} label="alumni" /></div>
-          <div key={face} className="lg-face lg-anim" style={img(face)} />
+        <div className="lg-box">
+          <div className="lg-head"><h3>Our Placed Students</h3><Arrows move={moveP} label="student" /></div>
+          <Track className="lg-people" index={p} items={placed} render={s => (
+            <article className="lg-person">
+              <div className="lg-info">
+                <h4>{s.first} {s.last}</h4>
+                <p>{s.company}</p>
+                <b>{s.pack}</b>
+              </div>
+              <img src={s.photo} alt={`${s.first} ${s.last}`} />
+            </article>
+          )} />
         </div>
         <div className="lg-box">
-          <div className="lg-head"><h3>What’s Happening at Awasthi</h3><Arrows move={moveE} label="news" /></div>
-          <div key={headline} className="lg-event lg-anim" style={img(cover)}><small>{tag}</small><b>{headline}</b></div>
+          <div className="lg-head"><h3>Explore What’s Happening at Awasthi</h3><Arrows move={moveE} label="news" /></div>
+          <Track className="lg-events" index={e} items={events} render={([tag, headline, cover, link]) => (
+            <a className="lg-event" href={link} style={img(cover)}><small>{tag}</small><b>{headline}</b></a>
+          )} />
         </div>
       </div>
     </section>
@@ -431,9 +460,13 @@ const footerLinks = [
 
 export default function HomePage() {
   const [open, setOpen] = useState(false);
-  const [slide, setSlide] = useState(0);
+  const [[slide, prevSlide], setSlides] = useState([0, null]); // abhi wali aur pichhli slide
+  const setSlide = next => setSlides(([now, before]) => (next === now ? [now, before] : [next, now]));
+  const slideClass = i => {
+    if (i === slide) return prevSlide === null ? 'slide on' : 'slide on in';
+    return i === prevSlide ? 'slide out' : 'slide';
+  };
   const [panel, setPanel] = useState(0);
-  const [voice, setVoice] = useState(0);
   const [discipline, setDiscipline] = useState('');
   const [message, setMessage] = useState('');
   const [popup, setPopup] = useState(false);
@@ -499,7 +532,7 @@ export default function HomePage() {
   }, [popup]);
 
   useEffect(() => {
-    const timer = setTimeout(() => setSlide((slide + 1) % 3), 5000);
+    const timer = setTimeout(() => setSlide((slide + 1) % 3), 4500);
     return () => clearTimeout(timer);
   }, [slide]);
 
@@ -551,16 +584,16 @@ export default function HomePage() {
 
 <main>
 <section id="home" className="hero">
-  <div className={`slide ${slide === 0 ? 'on' : ''}`} style={img(homeBanner)}>
+  <div className={slideClass(0)} style={img(homeBanner)}>
     <div className="copyblock"><h1>Shaping a<br />Brighter Future<br />For Tomorrow</h1><p>We connect ambition with opportunity, giving every student the environment to excel, lead and rise to the top.</p></div>
     <blockquote><q>Awasthi is where my dreams take shape.</q><cite>Student Name<small>Course, Awasthi Group (sample)</small></cite></blockquote>
   </div>
-  <div className={`slide light ${slide === 1 ? 'on' : ''}`} style={img(homeBannerSlider2)}>
+  <div className={`${slideClass(1)} light`} style={img(homeBannerSlider2)}>
     <div className="banner"><div><span className="logo"><b>AG</b><span>AWASTHI GROUP<br />OF INSTITUTIONS</span></span><h2>ADMISSIONS 2027</h2><mark>NOW OPEN</mark><p>Your Future Starts Here</p></div>
     <div className="big"><b>25+</b><span>YEARS OF EXCELLENCE</span></div></div>
     <a className="red pill more" href="#programs">READ MORE →</a>
   </div>
-  <div className={`slide ${slide === 2 ? 'on' : ''}`} style={img(slider3Home)}>
+  <div className={slideClass(2)} style={img(slider3Home)}>
     <div className="copyblock"><h2>Learn.<br />Research.<br />Innovate.</h2><p>Smart classrooms, advanced labs, library and innovation centre.</p></div>
   </div>
   <div className="dots">
@@ -602,20 +635,49 @@ export default function HomePage() {
 
 <Legacy />
 
-<section className="about wrap">
-  <img loading="lazy" src={vision} alt="Awasthi Group campus building" />
-  <div><h4>About Us</h4><h2>Education That Empowers</h2>
-  <p>A premier educational group committed to academic excellence, character building and holistic development. We strive to create future-ready professionals who lead with knowledge, integrity and innovation.</p>
-  <ul className="ticks"><li>Quality Education</li><li>Holistic Development</li><li>Modern Infrastructure</li><li>Industry Collaboration</li></ul></div>
+<section className="abt" aria-label="About us">
+  <div className="abt-media">
+    <img className="abt-big" loading="lazy" src={vision} alt="Awasthi Group campus building" />
+    <div className="abt-badge"><b>25+</b><span>Years of Excellence</span></div>
+  </div>
+  <div className="abt-text">
+    <h4>About Us</h4>
+    <h2>Education That Empowers</h2>
+    <p>A premier educational group committed to academic excellence, character building and holistic development. We strive to create future-ready professionals who lead with knowledge, integrity and innovation.</p>
+    <div className="abt-points">
+      {[
+        ['🎓', 'Quality Education', 'Industry-oriented learning with experienced faculty.'],
+        ['🌱', 'Holistic Development', 'Culture, sports and character building.'],
+        ['🏛️', 'Modern Infrastructure', 'Smart classrooms, labs, library and hostel.'],
+        ['🤝', 'Industry Collaboration', 'Learning connected with industry needs.'],
+      ].map(([icon, title, text]) => (
+        <div key={title}><i aria-hidden="true">{icon}</i><span><b>{title}</b><small>{text}</small></span></div>
+      ))}
+    </div>
+    <div className="abt-actions">
+      <a className="abt-main" href="#programs">Explore Programmes <i>→</i></a>
+      <a className="abt-alt" href="#tour">Visit Campus</a>
+    </div>
+  </div>
 </section>
 
-<section id="programs" className="soft"><div className="wrap">
-  <h4>Areas of Study</h4><h2>Explore Our Core Portfolio</h2>
-  <div className="cards">
-    <article className="dept"><img loading="lazy" src={awasthiAyurveda} alt="Ayurveda Department logo" /><h3>Ayurveda Department</h3><p>Traditional medical sciences combining holistic health practices with modern scientific methods.</p><p className="list">BAMS</p><a href="#apply">Apply →</a></article>
-    <article className="dept"><img loading="lazy" src={awasthiLaw} alt="Law Department logo" /><h3>Law Department</h3><p>Legal education covering constitutional, corporate and criminal law.</p><p className="list">LL.B · B.A. LL.B</p><a href="#apply">Apply →</a></article>
-    <article className="dept"><img loading="lazy" src={awasthiNursing} alt="Nursing Department logo" /><h3>Nursing Department</h3><p>Healthcare programmes focused on clinical excellence and modern nursing practice.</p><p className="list">GNM · B.Sc Nursing · Post Basic B.Sc Nursing</p><a href="#apply">Apply →</a></article>
-    <article className="dept"><img loading="lazy" src={awasthiPharmacy} alt="Pharmacy Department logo" /><h3>Pharmacy Department</h3><p>Pharmacological studies focused on medicines and research.</p><p className="list">Diploma in Veterinary Pharmacy</p><a href="#apply">Apply →</a></article>
+<section id="programs" className="prog"><div className="wrap">
+  <div className="prog-head">
+    <h4>Areas of Study</h4><h2>Explore Our Core Portfolio</h2>
+    <p>Choose your programme and start your professional journey.</p>
+  </div>
+  <div className="prog-grid">
+    {programs.map(([name, logoImg, text, list]) => (
+      <article key={name} className="prog-card">
+        <div className="prog-logo"><img loading="lazy" src={logoImg} alt={`${name} Department logo`} /></div>
+        <div className="prog-body">
+          <h3>{name} Department</h3>
+          <p>{text}</p>
+          <ul>{list.map(c => <li key={c}>{c}</li>)}</ul>
+          <a href="#apply">Apply Now <i>→</i></a>
+        </div>
+      </article>
+    ))}
   </div>
 </div></section>
 
@@ -644,14 +706,6 @@ export default function HomePage() {
   <details><summary>Holistic Development</summary><p>Academics balanced with culture, sports and character building.</p></details>
   <details><summary>Placement Support</summary><p>Training and guidance from the first year to the final interview.</p></details>
 </section>
-
-<section className="voices"><div className="wrap">
-  <h2>What Our Students Say</h2><p className="note">Sample testimonials: replace with real ones before going live.</p>
-  <div id="quote" aria-live="polite">“{voices[voice][1]}”</div>
-  <div id="who">
-    {voices.map(([name], i) => <button key={name} className={voice === i ? 'on' : ''} onClick={() => setVoice(i)}>{name}</button>)}
-  </div>
-</div></section>
 
 <Research />
 
