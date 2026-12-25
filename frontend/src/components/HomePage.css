@@ -56,8 +56,8 @@ footer .logo{color:#fff;margin-bottom:10px}
 .red{display:inline-block;background:var(--maroon);color:#fff;border:0;border-radius:4px;padding:10px 22px;font:600 .82rem Poppins,sans-serif;cursor:pointer}
 header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:12px 2%;transition:.3s}
 header .logo{color:#fff}
-.hero{position:relative;height:max(100vh,620px);overflow:hidden;background:#222}
-.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:.8s;background:linear-gradient(#0007,#0007),var(--img) center/cover}
+.hero{position:relative;height:max(100vh,620px);overflow:hidden;background:#0c2142}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:.8s;background:linear-gradient(#0007,#0007),var(--img) center/cover;background-color:#0c2142}
 .slide.on{opacity:1;visibility:visible}
 .slide::before{content:"";position:absolute;inset:0 auto 0 0;width:21%;background:#3a0a1066}
 .copyblock{position:absolute;left:10%;top:50%;translate:0 -50%;width:min(470px,44%);color:#fff}
@@ -174,13 +174,14 @@ blockquote q{quotes:none}
 .pwindow{overflow:hidden}
 .ptrack{display:flex;gap:10px;transition:transform .6s ease;transform:translateX(calc(var(--i) * -1 * (50% + 5px)))}
 /* Placement card: right side wale tiles jaisa light design */
-.pcard{flex:0 0 calc(50% - 5px);height:440px;display:flex;flex-direction:column;border-radius:8px;overflow:hidden;background:#fff;border:1px solid #ddd;color:var(--navy);padding:8px}
-.pcard img{width:100%;flex:1;min-height:0;object-fit:cover;object-position:center top;border-radius:5px;background:#eaeaea}
-.pcard h3{order:1;color:var(--navy);font:700 1.3rem/1.2 "Playfair Display",serif;margin:12px 6px 0}
-.pcard h3 b{color:var(--maroon)}
-.pcompany{order:2;margin:2px 6px 10px;min-height:2.6em;font-size:.72rem;line-height:1.3;font-weight:500;color:#555}
+.pcard{flex:0 0 calc(50% - 5px);height:440px;display:flex;flex-direction:column;border-radius:8px;overflow:hidden;background:#0c2142;border:1px solid #ddd;color:var(--navy);padding:8px;position:relative}
+.pcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:1;background:#0c2142}
+.pcard::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,20,40,0.85) 0%,rgba(6,20,40,0.6) 50%,rgba(6,20,40,0.9) 100%);z-index:1}
+.pcard h3{order:1;color:#fff;font:700 1.3rem/1.2 "Playfair Display",serif;margin:12px 6px 0;position:relative;z-index:2}
+.pcard h3 b{color:var(--gold)}
+.pcompany{order:2;margin:2px 6px 10px;min-height:2.6em;font-size:.72rem;line-height:1.3;font-weight:500;color:#ccc;position:relative;z-index:2}
 .pcard p{display:none}
-.pcard p.ppack{display:block;order:3;background:#eaeaea;border-radius:5px;padding:9px 10px;font-size:.65rem;line-height:1.35}
+.pcard p.ppack{display:block;order:3;background:rgba(234,234,234,0.95);border-radius:5px;padding:9px 10px;font-size:.65rem;line-height:1.35;position:relative;z-index:2}
 .ppack span{display:block}
 .ppack b{display:block;font-size:1.05rem;color:var(--maroon)}
 .parrows{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}

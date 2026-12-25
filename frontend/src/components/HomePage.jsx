@@ -175,7 +175,7 @@ function Placements() {
           <div className="ptrack" style={{ '--i': index }}>
             {placed.map((s, idx) => (
               <article className="pcard" key={idx}>
-                {s.photo && <img draggable="false" src={s.photo} alt={`${s.first} ${s.last}`} />}
+                {s.photo && <img loading="lazy" draggable="false" src={s.photo} alt={`${s.first} ${s.last}`} />}
                 <div className="pcompany">{s.company}</div>
                 <h3><b>{s.first}</b> {s.last}</h3>
                 <p>- Placed in {s.company}</p>
@@ -595,7 +595,7 @@ export default function HomePage() {
 <Legacy />
 
 <section className="about wrap">
-  <img src={vision} alt="Awasthi Group campus building" />
+  <img loading="lazy" src={vision} alt="Awasthi Group campus building" />
   <div><h4>About Us</h4><h2>Education That Empowers</h2>
   <p>A premier educational group committed to academic excellence, character building and holistic development. We strive to create future-ready professionals who lead with knowledge, integrity and innovation.</p>
   <ul className="ticks"><li>Quality Education</li><li>Holistic Development</li><li>Modern Infrastructure</li><li>Industry Collaboration</li></ul></div>
@@ -604,10 +604,10 @@ export default function HomePage() {
 <section id="programs" className="soft"><div className="wrap">
   <h4>Areas of Study</h4><h2>Explore Our Core Portfolio</h2>
   <div className="cards">
-    <article className="dept"><img src={academicPrograms} alt="Ayurveda Department logo" /><h3>Ayurveda Department</h3><p>Traditional medical sciences combining holistic health practices with modern scientific methods.</p><p className="list">BAMS</p><a href="#apply">Apply →</a></article>
-    <article className="dept"><img src={mootCourt} alt="Law Department logo" /><h3>Law Department</h3><p>Legal education covering constitutional, corporate and criminal law.</p><p className="list">LL.B · B.A. LL.B</p><a href="#apply">Apply →</a></article>
-    <article className="dept"><img src={academicPrograms} alt="Nursing Department logo" /><h3>Nursing Department</h3><p>Healthcare programmes focused on clinical excellence and modern nursing practice.</p><p className="list">GNM · B.Sc Nursing · Post Basic B.Sc Nursing</p><a href="#apply">Apply →</a></article>
-    <article className="dept"><img src={academicPrograms} alt="Pharmacy Department logo" /><h3>Pharmacy Department</h3><p>Pharmacological studies focused on medicines and research.</p><p className="list">Diploma in Veterinary Pharmacy</p><a href="#apply">Apply →</a></article>
+    <article className="dept"><img loading="lazy" src={academicPrograms} alt="Ayurveda Department logo" /><h3>Ayurveda Department</h3><p>Traditional medical sciences combining holistic health practices with modern scientific methods.</p><p className="list">BAMS</p><a href="#apply">Apply →</a></article>
+    <article className="dept"><img loading="lazy" src={mootCourt} alt="Law Department logo" /><h3>Law Department</h3><p>Legal education covering constitutional, corporate and criminal law.</p><p className="list">LL.B · B.A. LL.B</p><a href="#apply">Apply →</a></article>
+    <article className="dept"><img loading="lazy" src={academicPrograms} alt="Nursing Department logo" /><h3>Nursing Department</h3><p>Healthcare programmes focused on clinical excellence and modern nursing practice.</p><p className="list">GNM · B.Sc Nursing · Post Basic B.Sc Nursing</p><a href="#apply">Apply →</a></article>
+    <article className="dept"><img loading="lazy" src={academicPrograms} alt="Pharmacy Department logo" /><h3>Pharmacy Department</h3><p>Pharmacological studies focused on medicines and research.</p><p className="list">Diploma in Veterinary Pharmacy</p><a href="#apply">Apply →</a></article>
   </div>
 </div></section>
 
