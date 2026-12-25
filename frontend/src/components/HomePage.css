@@ -337,7 +337,7 @@ footer.bigfoot{background:#07122a;color:#cfd6e4;padding:64px 0 56px;border-top:3
 .ft-cols p{font-size:.78rem;margin-bottom:18px}
 .ft-cols>div>a{display:block;font-size:.78rem;margin-bottom:8px}
 .ft-cols a:hover{color:var(--gold)}
-.ft-logo{width:180px;background:#fff;border-radius:8px;padding:8px;margin-top:8px}
+.ft-logo{width:180px;margin-top:8px}
 .ft-copy{margin-top:40px;padding-top:18px;border-top:1px solid #fff2;text-align:center;font-size:.75rem}
 @media(max-width:1000px){.ft-cols{grid-template-columns:repeat(3,1fr)}.ft-cols>div:first-child{grid-column:1/-1}}
 @media(max-width:600px){.ft-cols{grid-template-columns:1fr 1fr}.ft-top h2{margin-right:0}}

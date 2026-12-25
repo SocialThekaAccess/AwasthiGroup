@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import './HomePage.css';
-import logo from '../assets/Logo.png';
+import logo from '../assets/Logoimg.png';
 import campusLife from '../assets/Campuslife.png';
 import college from '../assets/College.png';
 import studentss from '../assets/Studentss.png';
