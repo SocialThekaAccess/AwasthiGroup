@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import './HomePage.css';
-import logo from '../assets/Logoimg.png';
+import logo from '../assets/Logo.png';
 import campusLife from '../assets/Campuslife.png';
 import college from '../assets/College.png';
 import studentss from '../assets/Studentss.png';
@@ -11,6 +11,10 @@ import researchLabs from '../assets/Researchlabs.png';
 import academicPrograms from '../assets/AcademicPrograms.png';
 import careerPage from '../assets/careerpagez.png';
 import mootCourt from '../assets/MootCourt.png';
+import awasthiAyurveda from '../assets/Awasthiayurveda.png';
+import awasthiLaw from '../assets/Awasthilaw.png';
+import awasthiNursing from '../assets/Awasthinursing.png';
+import awasthiPharmacy from '../assets/AwasthiPharmacy.png';
 import amanpreetKaur from '../assets/AmanpreetKaur.png';
 import kumariDeepa from '../assets/KumariDeepa.png';
 import shagunMishra from '../assets/ShagunMishra.png';
@@ -19,6 +23,14 @@ import neha from '../assets/Neha.png';
 import homeBanner from '../assets/HomeBanner.png';
 import homeBannerSlider2 from '../assets/HomeBannerslider2.png';
 import slider3Home from '../assets/Slider3Home.png';
+// Fortis: image direct link se
+const fortis = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_M0uJyJBP8mPNiuEwp1H-D29vCntvIam22yzln0QGCg&s=10';
+
+// NIMS: image direct link se
+const nimsHospital = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqQZ554DDIreJq2SYD_Z_GzoAUbNYH0nKt7A39Rt0TWHr1dmkDVremHAeS&s=10';
+
+// Max: image direct link se
+const maxHospital = 'https://max-website20-images.s3.ap-south-1.amazonaws.com/Mohali_3fc203e86a.jpg';
 
 const menus = [
   ['About', '#why', ['Our Story', 'Vision and Mission', 'Why Choose Us']],
@@ -375,45 +387,33 @@ function Legacy() {
 
 // Recruiters: awasthigroup.co.in/placement se
 const recruiters = [
-  ['Fortis', 'Fortis'],
-  ['Max', 'Max Super Speciality Hospital, Saket'],
-  ['NIMS', 'Nims Hospital, Jaipur'],
-  ['AIMS', 'Asian Institute of Medical Science, Faridabad, Haryana'],
+  ['Fortis', 'Fortis Hospital, Mohali', fortis],
+  ['Max', 'Max Super Speciality Hospital, Saket', maxHospital],
+  ['NIMS', 'Nims Hospital, Jaipur', nimsHospital],
+  // TEMPORARY: yeh AIIMS Delhi ki photo hai, Asian Institute ki nahi. Live karne se pehle badlo.
+  ['AIMS', 'Asian Institute of Medical Science, Faridabad, Haryana', 'https://cancerrounds.com/wp-content/uploads/2025/11/AIIMS-Hospital-Delhi-All-India-Institute-of-Medical-Sciences-New-Delhi.webp', 'Temporary photo: AIIMS Delhi'],
 ];
 
 function Drive() {
-  const track = useRef(null);
-  const move = dir => {
-    const el = track.current;
-    const max = el.scrollWidth - el.clientWidth;
-    let left = el.scrollLeft + dir * (el.firstElementChild.offsetWidth + 14);
-    if (dir > 0 && el.scrollLeft >= max - 5) left = 0;
-    if (dir < 0 && el.scrollLeft <= 5) left = max;
-    el.scrollTo({ left, behavior: 'smooth' });
-  };
-
-  useEffect(() => {
-    const timer = setInterval(() => move(1), 2500);
-    return () => clearInterval(timer);
-  }, []);
-
   return (
     <section className="drive" aria-label="Campus placement drive">
       <div className="dr-intro">
-        <h2>Campus Placement Drive</h2>
-        <p>Step into career opportunities with leading hospitals and healthcare institutes.</p>
-        <div className="dr-actions">
-          <a className="dr-register" href="#apply">REGISTER NOW <i>→</i></a>
-          <button type="button" aria-label="Previous recruiter" onClick={() => move(-1)}>←</button>
-          <button type="button" aria-label="Next recruiter" onClick={() => move(1)}>→</button>
+        <div>
+          <h2>Campus Placement Drive</h2>
+          <p>Step into career opportunities with leading hospitals and healthcare institutes.</p>
         </div>
+        <a className="dr-register" href="#apply">REGISTER NOW <i>→</i></a>
       </div>
-      <div className="dr-track" ref={track}>
-        {recruiters.map(([short, name]) => (
+      <div className="dr-track">
+        {recruiters.map(([short, name, photo, note]) => (
           <article key={name}>
-            <b>{short}</b>
-            <p>{name}</p>
-            <a href="#apply">ENQUIRE NOW →</a>
+            <img loading="lazy" src={photo} alt="" />
+            <div className="dr-body">
+              <b>{short}</b>
+              <p>{name}</p>
+              {note && <small>{note}</small>}
+              <a href="#apply">ENQUIRE NOW →</a>
+            </div>
           </article>
         ))}
       </div>
@@ -612,10 +612,10 @@ export default function HomePage() {
 <section id="programs" className="soft"><div className="wrap">
   <h4>Areas of Study</h4><h2>Explore Our Core Portfolio</h2>
   <div className="cards">
-    <article className="dept"><img loading="lazy" src={academicPrograms} alt="Ayurveda Department logo" /><h3>Ayurveda Department</h3><p>Traditional medical sciences combining holistic health practices with modern scientific methods.</p><p className="list">BAMS</p><a href="#apply">Apply →</a></article>
-    <article className="dept"><img loading="lazy" src={mootCourt} alt="Law Department logo" /><h3>Law Department</h3><p>Legal education covering constitutional, corporate and criminal law.</p><p className="list">LL.B · B.A. LL.B</p><a href="#apply">Apply →</a></article>
-    <article className="dept"><img loading="lazy" src={academicPrograms} alt="Nursing Department logo" /><h3>Nursing Department</h3><p>Healthcare programmes focused on clinical excellence and modern nursing practice.</p><p className="list">GNM · B.Sc Nursing · Post Basic B.Sc Nursing</p><a href="#apply">Apply →</a></article>
-    <article className="dept"><img loading="lazy" src={academicPrograms} alt="Pharmacy Department logo" /><h3>Pharmacy Department</h3><p>Pharmacological studies focused on medicines and research.</p><p className="list">Diploma in Veterinary Pharmacy</p><a href="#apply">Apply →</a></article>
+    <article className="dept"><img loading="lazy" src={awasthiAyurveda} alt="Ayurveda Department logo" /><h3>Ayurveda Department</h3><p>Traditional medical sciences combining holistic health practices with modern scientific methods.</p><p className="list">BAMS</p><a href="#apply">Apply →</a></article>
+    <article className="dept"><img loading="lazy" src={awasthiLaw} alt="Law Department logo" /><h3>Law Department</h3><p>Legal education covering constitutional, corporate and criminal law.</p><p className="list">LL.B · B.A. LL.B</p><a href="#apply">Apply →</a></article>
+    <article className="dept"><img loading="lazy" src={awasthiNursing} alt="Nursing Department logo" /><h3>Nursing Department</h3><p>Healthcare programmes focused on clinical excellence and modern nursing practice.</p><p className="list">GNM · B.Sc Nursing · Post Basic B.Sc Nursing</p><a href="#apply">Apply →</a></article>
+    <article className="dept"><img loading="lazy" src={awasthiPharmacy} alt="Pharmacy Department logo" /><h3>Pharmacy Department</h3><p>Pharmacological studies focused on medicines and research.</p><p className="list">Diploma in Veterinary Pharmacy</p><a href="#apply">Apply →</a></article>
   </div>
 </div></section>
 
@@ -655,7 +655,27 @@ export default function HomePage() {
 
 <Research />
 
-<section id="tour" className="tour"><div className="wrap"><h2>Visit Our Campus</h2><p>See the classrooms, labs and hostel for yourself.</p><a className="btn gold" href="#apply">Book a Campus Tour</a></div></section>
+<section id="tour" className="visit">
+  <div className="visit-info">
+    <h2>Visit Our Campus</h2>
+    <p>See the classrooms, labs and hostel for yourself.</p>
+    <ul>
+      <li>Smart Classrooms</li>
+      <li>Advanced Labs</li>
+      <li>Library</li>
+      <li>Hostel Facility</li>
+    </ul>
+    <div className="visit-actions">
+      <a className="visit-book" href="#apply">Book a Campus Tour <i>→</i></a>
+      <a className="visit-call" href="tel:+917876904920">Call +91 78769 04920</a>
+    </div>
+  </div>
+  <div className="visit-photos">
+    <img loading="lazy" src={college} alt="Awasthi campus building" />
+    <img loading="lazy" src={researchLabs} alt="Lab at Awasthi" />
+    <img loading="lazy" src={campusLife} alt="Campus life at Awasthi" />
+  </div>
+</section>
 </main>
 
 <footer id="contact" className="bigfoot">
@@ -670,7 +690,7 @@ export default function HomePage() {
       <div>
         <h5>Get in Touch</h5>
         <p>Address:<br />Ward No. 9, Nalagarh, Distt. Solan,<br />Himachal Pradesh 174101</p>
-        <p>Admission Helpline:<br /><a href="tel:+917876904920">+91 78769 04920</a><br /><a href="tel:+918894120009">+91 88941 20009</a></p>
+        <p>Helpline:<br /><a href="tel:+918894120009">+91-8894120009</a> / <a href="tel:+911795221199">01795-221199</a></p>
         <p>Email:<br /><a href="mailto:info@awasthigroup.co.in">info@awasthigroup.co.in</a></p>
         <img className="ft-logo" src={logo} alt="Awasthi Group of Institutions" />
       </div>
