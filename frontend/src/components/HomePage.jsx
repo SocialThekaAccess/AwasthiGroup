@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import './HomePage.css';
-import logo from '../assets/Logo.png';
+import logo from '../assets/Logoimg.png';
 import campusLife from '../assets/Campuslife.png';
 import college from '../assets/College.png';
 import studentss from '../assets/Studentss.png';
@@ -421,6 +421,14 @@ function Drive() {
   );
 }
 
+const footerLinks = [
+  ['Apply Here', [['Admissions 2027', '#apply'], ['How to Apply', '#apply'], ['Our Programs', '#programs']]],
+  ['Learn Here', [['About Us', '#why'], ['Ayurveda', '#programs'], ['Law', '#programs'], ['Nursing', '#programs'], ['Pharmacy', '#programs']]],
+  ['Visit Here', [['Campus Tour', '#tour'], ['Placements', '#placements'], ['Research', '#research']]],
+  ['Live Here', [['Campus Life', '#global'], ['Hostel', '#research'], ['Sports', '#global'], ['Library', '#research']]],
+  ['Others', [['Why Awasthi', '#why'], ['WhatsApp Us', 'https://wa.me/917876904920'], ['Call Us', 'tel:+917876904920']]],
+];
+
 export default function HomePage() {
   const [open, setOpen] = useState(false);
   const [slide, setSlide] = useState(0);
@@ -650,13 +658,33 @@ export default function HomePage() {
 <section id="tour" className="tour"><div className="wrap"><h2>Visit Our Campus</h2><p>See the classrooms, labs and hostel for yourself.</p><a className="btn gold" href="#apply">Book a Campus Tour</a></div></section>
 </main>
 
-<footer id="contact"><div className="wrap cols">
-  <div><a className="logo" href="#home"><b>AG</b><span>AWASTHI GROUP<br />OF INSTITUTIONS</span></a><p>Educate • Empower • Excel</p></div>
-  <div><h5>Apply Here</h5><a href="#apply">Admissions</a><a href="#programs">Courses</a></div>
-  <div><h5>Learn Here</h5><a href="#why">About Us</a><a href="#research">Facilities</a></div>
-  <div><h5>Visit Here</h5><a href="#tour">Campus Tour</a><a href="#global">Campus Life</a></div>
-  <div><h5>Others</h5><a href="#placements">Placements</a><a href="#contact">Student Helpdesk</a></div>
-</div><p className="copy">© 2027 Awasthi Group of Institutions. All Rights Reserved.</p></footer>
+<footer id="contact" className="bigfoot">
+  <div className="ft-wrap">
+    <div className="ft-top">
+      <h2>Stay Connected with<br />Awasthi Group of Institutions</h2>
+      <a className="ft-btn solid" href="#apply">APPLY NOW <i>→</i></a>
+      <a className="ft-btn" href="#tour">VIEW CAMPUS TOUR <i>→</i></a>
+    </div>
+
+    <div className="ft-cols">
+      <div>
+        <h5>Get in Touch</h5>
+        <p>Address:<br />Ward No. 9, Nalagarh, Distt. Solan,<br />Himachal Pradesh 174101</p>
+        <p>Admission Helpline:<br /><a href="tel:+917876904920">+91 78769 04920</a><br /><a href="tel:+918894120009">+91 88941 20009</a></p>
+        <p>Email:<br /><a href="mailto:info@awasthigroup.co.in">info@awasthigroup.co.in</a></p>
+        <img className="ft-logo" src={logo} alt="Awasthi Group of Institutions" />
+      </div>
+      {footerLinks.map(([title, links]) => (
+        <div key={title}>
+          <h5>{title}</h5>
+          {links.map(([text, url]) => <a key={text} href={url}>{text}</a>)}
+        </div>
+      ))}
+    </div>
+
+    <p className="ft-copy">© 2027 Awasthi Group of Institutions. All Rights Reserved.</p>
+  </div>
+</footer>
 
 <div ref={flyRef} className="regfly">
   <a href="#apply">REGISTER NOW</a>
