@@ -320,17 +320,6 @@ const stories = [
   [academicPrograms, 'Academics', 'Programmes Connected with Industry Needs', 'Ayurveda, Law, Nursing and Pharmacy, taught with a career focus.'],
   [campusLife, 'Campus Life', 'A Friendly Campus to Learn and Grow', 'Study groups, sports and cultural events in green surroundings.'],
 ];
-const events = [
-  ['Admissions 2027', 'Admissions are now open. Register today', college, '#apply'],
-  ['Placements', 'Campus Placement Drive with leading hospitals', placement, '#placements'],
-  ['Campus Life', 'Life beyond the classroom', campusLife, '#global'],
-];
-// Our Achievements: [heading, detail, tag, photo]
-const achievements = [
-  ['Student Achievement', 'Our students excel in academics and placements', 'Excellence', achievement1],
-  ['Research Achievement', 'Innovation and research in medical sciences', 'Innovation', achievement2],
-  ['Sports Achievement', 'Champions in athletics and competitions', 'Sports', achievement3],
-];
 const facts = [
   [25, '+', 'Years', 'of academic excellence'],
   [10000, '+', 'Students', 'learning and growing'],
@@ -371,8 +360,6 @@ function Track({ index, items, render, className }) {
 
 function Legacy() {
   const [a, moveA] = useCycle(stories.length, 4500);
-  const [p, moveP] = useCycle(achievements.length, 3500);
-  const [e, moveE] = useCycle(events.length, 5000);
 
   return (
     <section className="legacy" aria-label="Our legacy">
@@ -399,27 +386,64 @@ function Legacy() {
       </div>
 
       <div className="lg-side">
-        <div className="lg-box">
-          <div className="lg-head"><h3>Our Achievements</h3><Arrows move={moveP} label="achievement" /></div>
-          <Track className="lg-people" index={p} items={achievements} render={([title, text, tag, photo]) => (
-            <article className="lg-person">
-              <div className="lg-info">
-                <h4>{title}</h4>
-                <p>{text}</p>
-                <b>{tag}</b>
-              </div>
-              <img src={photo} alt="" />
-            </article>
-          )} />
-        </div>
-        <div className="lg-box">
-          <div className="lg-head"><h3>Explore What’s Happening at Awasthi</h3><Arrows move={moveE} label="news" /></div>
-          <Track className="lg-events" index={e} items={events} render={([tag, headline, cover, link]) => (
-            <a className="lg-event" href={link} style={img(cover)}><small>{tag}</small><b>{headline}</b></a>
-          )} />
-        </div>
+        <AchievementBox />
       </div>
     </section>
+  );
+}
+
+// ===== Our Achievements: [photo, tag, heading, detail] =====
+const achievements = [
+  [achievement1, 'Nursing', 'Shivalika secures 4th Rank', 'Awasthi Institute of Nursing exam results, as featured in the newspaper.'],
+  [achievement2, 'Research', 'Research Achievement', 'Innovation and research in medical sciences.'],
+  [achievement3, 'Sports', 'Sports Achievement', 'Champions in athletics and competitions.'],
+];
+
+function AchievementBox() {
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [zoom, setZoom] = useState(false);
+  const count = achievements.length;
+  const move = step => setI(n => (n + step + count) % count);
+  const [photo, , title] = achievements[i];
+
+  useEffect(() => {
+    if (paused || zoom) return;
+    const timer = setTimeout(() => move(1), 4000);
+    return () => clearTimeout(timer);
+  }, [i, paused, zoom]);
+
+  useEffect(() => {
+    if (!zoom) return;
+    const esc = e => e.key === 'Escape' && setZoom(false);
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, [zoom]);
+
+  return (
+    <div className="lg-box ach" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div className="lg-head">
+        <h3>Our Achievements</h3>
+        <div className="lg-arrows">
+          <button type="button" aria-label="Previous achievement" onClick={() => move(-1)}>←</button>
+          <button type="button" aria-label="Next achievement" onClick={() => move(1)}>→</button>
+        </div>
+      </div>
+
+      <button type="button" className="ach-frame" onClick={() => setZoom(true)} aria-label={`Open ${title}`}>
+        <div className="ach-track" style={{ '--i': i }}>
+          {achievements.map(([src, , name]) => <img key={name} src={src} alt={name} />)}
+        </div>
+      </button>
+      <p className="ach-caption"><b>{title}</b><span>Click photo to enlarge</span></p>
+
+      {zoom && (
+        <div className="ach-light" onClick={() => setZoom(false)}>
+          <button type="button" aria-label="Close">×</button>
+          <img src={photo} alt={title} />
+        </div>
+      )}
+    </div>
   );
 }
 
