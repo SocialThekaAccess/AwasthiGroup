@@ -57,11 +57,11 @@ const programs = [
 const experiences = [
   ['Friendly Campus', 'Study groups and friendships in green surroundings.', campusLife],
   ['Industry Collaboration', 'Learning connected with industry needs.', academicPrograms],
-  ['Library and Research', 'A quiet space to read, research and discuss.', researchLabs],
+  ['Library and Research', 'A quiet space to read, research and discuss.', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0UMDOHXdnBtkRsK2tTa4g2-DLnW7Mm7nKQL5LExGijw&s=10'],
   ['Language and Culture', 'Festivals, dance and cultural performances.', studentss],
-  ['Advanced Labs', 'Practical learning with hands-on experiments.', researchLabs],
-  ['Sports and Fitness', 'Games and fitness activities for every student.', campusLife],
-  ['Career Pathways', 'Guidance and placement support for your next step.', careerPage],
+  ['Advanced Labs', 'Practical learning with hands-on experiments.', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR01_q3uep6qfMzn3mgw1cODSIWhig_hcEHBQv1cRd4pQ&s=10'],
+  ['Sports and Fitness', 'Games and fitness activities for every student.', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYQg8plapE8cXcdxpYi_mbBJZhvCRX7I4iw9n_mYP3hA&s=10'],
+  ['Career Pathways', 'Guidance and placement support for your next step.', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJCnwLi1rLyE6GpV3CcQrFAPLuLFPSRTPZqH-nw0rRPc5RmYNTxT20tQrw&s=10'],
 ];
 
 const img = path => ({ '--img': `url(${path})` });
