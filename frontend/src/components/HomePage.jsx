@@ -15,6 +15,9 @@ import awasthiAyurveda from '../assets/Awasthiayurveda.png';
 import awasthiLaw from '../assets/Awasthilaw.png';
 import awasthiNursing from '../assets/Awasthinursing.png';
 import awasthiPharmacy from '../assets/AwasthiPharmacy.png';
+import achievement1 from '../assets/Achievement1.png';
+import achievement2 from '../assets/Achievement2.png';
+import achievement3 from '../assets/Achievement3.png';
 import amanpreetKaur from '../assets/AmanpreetKaur.png';
 import kumariDeepa from '../assets/KumariDeepa.png';
 import shagunMishra from '../assets/ShagunMishra.png';
@@ -322,6 +325,12 @@ const events = [
   ['Placements', 'Campus Placement Drive with leading hospitals', placement, '#placements'],
   ['Campus Life', 'Life beyond the classroom', campusLife, '#global'],
 ];
+// Our Achievements: [heading, detail, tag, photo]
+const achievements = [
+  ['Student Achievement', 'Our students excel in academics and placements', 'Excellence', achievement1],
+  ['Research Achievement', 'Innovation and research in medical sciences', 'Innovation', achievement2],
+  ['Sports Achievement', 'Champions in athletics and competitions', 'Sports', achievement3],
+];
 const facts = [
   [25, '+', 'Years', 'of academic excellence'],
   [10000, '+', 'Students', 'learning and growing'],
@@ -362,7 +371,7 @@ function Track({ index, items, render, className }) {
 
 function Legacy() {
   const [a, moveA] = useCycle(stories.length, 4500);
-  const [p, moveP] = useCycle(placed.length, 3500);
+  const [p, moveP] = useCycle(achievements.length, 3500);
   const [e, moveE] = useCycle(events.length, 5000);
 
   return (
@@ -391,15 +400,15 @@ function Legacy() {
 
       <div className="lg-side">
         <div className="lg-box">
-          <div className="lg-head"><h3>Our Placed Students</h3><Arrows move={moveP} label="student" /></div>
-          <Track className="lg-people" index={p} items={placed} render={s => (
+          <div className="lg-head"><h3>Our Achievements</h3><Arrows move={moveP} label="achievement" /></div>
+          <Track className="lg-people" index={p} items={achievements} render={([title, text, tag, photo]) => (
             <article className="lg-person">
               <div className="lg-info">
-                <h4>{s.first} {s.last}</h4>
-                <p>{s.company}</p>
-                <b>{s.pack}</b>
+                <h4>{title}</h4>
+                <p>{text}</p>
+                <b>{tag}</b>
               </div>
-              <img src={s.photo} alt={`${s.first} ${s.last}`} />
+              <img src={photo} alt="" />
             </article>
           )} />
         </div>
