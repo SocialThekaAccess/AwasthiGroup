@@ -247,68 +247,106 @@ const researchStats = [
   ['--', 'Industry Sponsored Labs'],
 ];
 
+// [naam, photo, chhoti jaankari]
 const labs = [
-  ['Advanced Labs', researchLabs],
-  ['Library', researchLabs],
-  ['Smart Classrooms', academicPrograms],
-  ['Sports Complex', campusLife],
-  ['Innovation Centre', academicPrograms],
-  ['Hostel Facility', college],
+  ['Advanced Labs', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR01_q3uep6qfMzn3mgw1cODSIWhig_hcEHBQv1cRd4pQ&s=10', 'Practical learning with hands-on experiments.'],
+  ['Library', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0UMDOHXdnBtkRsK2tTa4g2-DLnW7Mm7nKQL5LExGijw&s=10', 'A quiet space to read, research and discuss.'],
+  ['Smart Classrooms', 'https://e-file.huawei.com/marketingcloud/pep/asset/20000001/banner-wap-2.jpg', 'Interactive learning in modern classrooms.'],
+  ['Sports Complex', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYQg8plapE8cXcdxpYi_mbBJZhvCRX7I4iw9n_mYP3hA&s=10', 'Games and fitness activities for every student.'],
+  ['Innovation Centre', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8GGjjO_nHym5oIGOA2MghFRrpXDcFj70t5-yOGNnKTA&s=10', 'A place to turn new ideas into projects.'],
+  ['Hostel Facility', 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/525325218.jpg?k=0d067d70cd2729dce82c1957e8f1b89685d4f42b3f5f407aa5ec829e7e2e5777&o=', 'Comfortable stay close to your classes.'],
 ];
 
 function Research() {
-  const track = useRef(null);
-  const drag = useRef(null);
+  const [[i, prev], setPage] = useState([0, null]); // abhi wala aur pichhla page
   const [paused, setPaused] = useState(false);
+  const [open, setOpen] = useState(false); // kitaab pehle band rehti hai
+  const book = useRef(null);
+  const setI = next => setPage(([now, before]) => (next === now ? [now, before] : [next, now]));
+  const move = step => setPage(([now]) => [(now + step + labs.length) % labs.length, now]);
 
-  const move = dir => {
-    const el = track.current;
-    const step = el.firstElementChild.offsetWidth + 14;
-    const max = el.scrollWidth - el.clientWidth;
-    let left = el.scrollLeft + dir * step;
-    if (dir > 0 && el.scrollLeft >= max - 5) left = 0;
-    if (dir < 0 && el.scrollLeft <= 5) left = max;
-    el.scrollTo({ left, behavior: 'smooth' });
-  };
+  // Kitaab screen par aane ke thodi der baad khulti hai
+  useEffect(() => {
+    if (open) return;
+    let timer;
+    const observer = new IntersectionObserver(([entry]) => {
+      clearTimeout(timer);
+      if (entry.isIntersecting) timer = setTimeout(() => setOpen(true), 1500);
+    }, { threshold: 0.7 });
+    observer.observe(book.current);
+    return () => {
+      observer.disconnect();
+      clearTimeout(timer);
+    };
+  }, [open]);
 
   useEffect(() => {
-    if (paused) return;
-    const timer = setInterval(() => move(1), 3000);
-    return () => clearInterval(timer);
-  }, [paused]);
+    if (paused || !open) return;
+    const timer = setTimeout(() => move(1), 3500);
+    return () => clearTimeout(timer);
+  }, [i, paused, open]);
 
-  // Mouse se pakad kar kheenchna (mobile par swipe apne aap chalta hai)
-  const down = e => {
-    if (e.pointerType !== 'mouse') return;
-    drag.current = { x: e.clientX, left: track.current.scrollLeft };
-    e.currentTarget.setPointerCapture(e.pointerId);
-    e.currentTarget.classList.add('dragging');
-  };
-  const drop = e => {
-    drag.current = null;
-    e.currentTarget.classList.remove('dragging');
-  };
-  const drift = e => {
-    if (drag.current) track.current.scrollLeft = drag.current.left - (e.clientX - drag.current.x);
-  };
+  // Kitaab ke panne
+  const words = n => (
+    <div className="bk-words">
+      <i>{String(n + 1).padStart(2, '0')}</i>
+      <h3>{labs[n][0]}</h3>
+      <p>{labs[n][2]}</p>
+    </div>
+  );
+  // Asli campus photo lagne par "Representative image" wali line hata dena
+  const picture = n => (
+    <figure className="bk-figure">
+      <img className="bk-photo" src={labs[n][1]} alt={labs[n][0]} />
+      <figcaption>Representative image</figcaption>
+    </figure>
+  );
 
   return (
     <section id="research" className="wrap">
-      <h2 className="thin"><strong>Pioneering</strong> Research</h2>
+      <div className="rs-head">
+        <span>Explore Our Campus</span>
+        <h2>What&rsquo;s Inside <strong>Awasthi Group of Institutions</strong></h2>
+        <p>Discover the spaces where our students learn, grow and succeed.</p>
+      </div>
       {researchStats.every(([v]) => v !== '--') && (
         <div className="rstats">
           {researchStats.map(([value, label]) => <div key={label}><b>{value}</b><span>{label}</span></div>)}
         </div>
       )}
-      <div className="rslider" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
-        onTouchStart={() => setPaused(true)} onTouchEnd={() => setPaused(false)}>
-        <div className="rtrack" ref={track} onPointerDown={down} onPointerMove={drift} onPointerUp={drop} onPointerCancel={drop}>
-          {labs.map(([name, photo]) => (
-            <article key={name} style={img(photo)}><h3>{name}</h3></article>
+      <div className="rs" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+        <div className={open ? 'book open' : 'book'} ref={book}>
+          {/* neeche ke do panne: baayein text, daayein photo */}
+          <div className="bk-page bk-left">{words(prev ?? i)}</div>
+          <div className="bk-page bk-right">{picture(i)}</div>
+          {/* palatne wala panna: aage purani photo, peeche naya text */}
+          {prev !== null && (
+            <div className="bk-leaf" key={`${prev}-${i}`}>
+              <div className="bk-page bk-front">{picture(prev)}</div>
+              <div className="bk-page bk-back">{words(i)}</div>
+            </div>
+          )}
+          {/* band kitaab ka cover */}
+          <div className="bk-cover">
+            <button type="button" className="bk-face bk-lid" onClick={() => setOpen(true)} tabIndex={open ? -1 : 0} aria-label="Open the book">
+              <img src={logo} alt="Awasthi Group of Institutions" />
+              <b>What is Inside Awasthi</b>
+              <span>Click to open</span>
+            </button>
+            <div className="bk-face bk-page bk-inside">{words(i)}</div>
+          </div>
+          <div className="bk-arrows">
+            <button type="button" aria-label="Previous" onClick={() => move(-1)}>←</button>
+            <button type="button" aria-label="Next" onClick={() => move(1)}>→</button>
+          </div>
+        </div>
+        <div className="rs-list">
+          {labs.map(([name], n) => (
+            <button type="button" key={name} className={n === i ? 'on' : ''} onClick={() => { setOpen(true); setI(n); }}>
+              <i>{String(n + 1).padStart(2, '0')}</i>{name}<span>→</span>
+            </button>
           ))}
         </div>
-        <button type="button" className="rarrow left" aria-label="Previous" onClick={() => move(-1)}>‹</button>
-        <button type="button" className="rarrow right" aria-label="Next" onClick={() => move(1)}>›</button>
       </div>
     </section>
   );
@@ -716,7 +754,7 @@ export default function HomePage() {
 
 <Placements />
 
-<Drive />
+<Research />
 
 <section id="global" className="wrap">
   <h2 className="thin">Immerse yourself <strong>in a Vibrant Learning Experience at Awasthi</strong></h2>
@@ -732,15 +770,29 @@ export default function HomePage() {
   </div>
 </section>
 
-<section id="why" className="wrap">
-  <h2>Why Choose Awasthi?</h2>
-  <details open><summary>Quality Education</summary><p>Industry-oriented learning guided by experienced faculty.</p></details>
-  <details><summary>Modern Infrastructure</summary><p>Smart classrooms, labs, library, hostel and sports complex.</p></details>
-  <details><summary>Holistic Development</summary><p>Academics balanced with culture, sports and character building.</p></details>
-  <details><summary>Placement Support</summary><p>Training and guidance from the first year to the final interview.</p></details>
+<section id="why" className="wrap why">
+  <div className="why-head">
+    <span>Our Strengths</span>
+    <h2>Why Choose <strong>Awasthi?</strong></h2>
+  </div>
+  <div className="why-grid">
+    {[
+      ['🎓', 'Quality Education', 'Industry-oriented learning guided by experienced faculty.'],
+      ['🏛️', 'Modern Infrastructure', 'Smart classrooms, labs, library, hostel and sports complex.'],
+      ['🌱', 'Holistic Development', 'Academics balanced with culture, sports and character building.'],
+      ['💼', 'Placement Support', 'Training and guidance from the first year to the final interview.'],
+    ].map(([icon, title, text], n) => (
+      <article className="why-card" key={title}>
+        <em>{String(n + 1).padStart(2, '0')}</em>
+        <i aria-hidden="true">{icon}</i>
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </article>
+    ))}
+  </div>
 </section>
 
-<Research />
+<Drive />
 
 <section id="tour" className="visit">
   <div className="visit-info">

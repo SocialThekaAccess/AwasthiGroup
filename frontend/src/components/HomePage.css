@@ -207,16 +207,7 @@ blockquote q{quotes:none}
 .rstats div{padding-left:8%;font-size:.75rem}
 .rstats b{display:block;font-size:2rem;color:var(--maroon)}
 .rstats b::after{content:"";display:block;width:28px;height:1px;background:#222;margin:4px 0 8px}
-.rslider{position:relative}
-.rtrack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;user-select:none}
-.rtrack::-webkit-scrollbar{display:none}
-.rtrack.dragging{cursor:grabbing;scroll-snap-type:none}
-.rtrack article{flex:0 0 40%;height:266px;scroll-snap-align:start;border-radius:4px;display:grid;place-items:center;text-align:center;background:linear-gradient(#0005,#0005),var(--img) center/cover}
-.rtrack h3{color:#fff;font:700 1.3rem Poppins,sans-serif;padding:0 10px}
-.rarrow{position:absolute;top:50%;translate:0 -50%;width:34px;height:34px;border-radius:50%;border:0;background:#fffc;color:#222;font-size:1.4rem;line-height:1;cursor:pointer;box-shadow:0 2px 8px #0003}
-.rarrow.left{left:-17px}.rarrow.right{right:-17px}
-@media(max-width:900px){.rtrack article{flex-basis:70%}}
-@media(max-width:600px){.rstats{grid-template-columns:1fr 1fr}.rtrack article{flex-basis:88%;height:220px}.rarrow.left{left:4px}.rarrow.right{right:4px}}
+@media(max-width:600px){.rstats{grid-template-columns:1fr 1fr}}
 
 /* Apply popup */
 .popbox{position:relative;max-width:520px;margin:auto}
@@ -262,7 +253,7 @@ blockquote q{quotes:none}
 
 /* ===== Classy theme: maroon, navy, gold, cream, green ===== */
 body{background:#fffdf9}
-h1,h2,h3,.thin,.slide h1,.slide .copyblock h2,.pcard h3,.rtrack h3,.xp-info b{font-family:"Playfair Display",serif;letter-spacing:0}
+h1,h2,h3,.thin,.slide h1,.slide .copyblock h2,.pcard h3,.xp-info b{font-family:"Playfair Display",serif;letter-spacing:0}
 .thin,.thin strong{color:var(--navy)}
 .thin strong{color:var(--maroon)}
 .slide h1,.slide .copyblock h2{font-weight:700;line-height:1.08}
@@ -511,3 +502,83 @@ footer.bigfoot{background:#07122a;color:#cfd6e4;padding:64px 0 56px;border-top:3
 .ach-light{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:24px;background:#000e;cursor:zoom-out}
 .ach-light img{max-width:94vw;max-height:90vh;object-fit:contain;border-radius:8px;background:#fff}
 .ach-light button{position:absolute;top:16px;right:20px;width:40px;height:40px;border:0;border-radius:50%;background:#fff;font-size:1.6rem;cursor:pointer}
+
+/* ===== Research: badi photo + list ===== */
+#research{padding:44px 0 52px}
+.rs{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px}
+.rs-list{display:grid;grid-template-rows:repeat(6,1fr);gap:8px;min-width:0}
+.rs-list button{display:flex;align-items:center;gap:14px;text-align:left;padding:0 18px;border:1px solid #eadfc6;border-radius:14px;background:#fff;color:var(--navy);font:600 .9rem Poppins,sans-serif;cursor:pointer;transition:.3s}
+.rs-list button i{font:700 1.1rem "Playfair Display",serif;color:var(--gold)}
+.rs-list button span{margin-left:auto;opacity:0;transition:.3s}
+.rs-list button:hover{border-color:var(--gold)}
+.rs-list button.on{background:var(--maroon);border-color:var(--maroon);color:#fff;transform:translateX(-8px)}
+.rs-list button.on span{opacity:1}
+@media(max-width:900px){.rs{grid-template-columns:minmax(0,1fr)}.book{height:300px}.bk-words{padding:18px}.bk-words p{font-size:.75rem}.bk-words i{font-size:1.6rem}.bk-words h3{font-size:1.1rem}.rs-list{grid-template-rows:none;grid-template-columns:1fr 1fr}.rs-list button{min-height:48px;padding:0 12px;font-size:.78rem}.rs-list button.on{transform:none}}
+
+/* ===== Khuli kitaab ===== */
+.book{position:relative;height:420px;min-width:0;perspective:2000px;border-radius:14px;background:var(--maroon);box-shadow:0 22px 40px #0c214233;border:10px solid var(--maroon);border-bottom-width:14px}
+.bk-page{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:#fffaf0}
+.bk-left{left:0;border-radius:8px 0 0 8px;box-shadow:inset -28px 0 32px -18px #0006,inset 6px 0 0 #e9ddc0}
+.bk-right{right:0;border-radius:0 8px 8px 0;box-shadow:inset 28px 0 32px -18px #0006,inset -6px 0 0 #e9ddc0}
+.bk-words{height:100%;display:flex;flex-direction:column;justify-content:center;padding:34px 40px}
+.bk-words i{font:700 2.6rem "Playfair Display",serif;color:var(--gold)}
+.bk-words h3{font-size:clamp(1.4rem,2.4vw,2.1rem);line-height:1.2;margin:8px 0 14px}
+.bk-words h3::after{content:"";display:block;width:52px;height:3px;background:var(--gold);margin-top:12px}
+.bk-words p{font-size:.9rem;color:#555}
+.bk-photo{width:100%;height:100%;object-fit:contain;padding:22px}
+.bk-leaf{position:absolute;top:0;bottom:0;left:50%;width:50%;z-index:2;transform-style:preserve-3d;transform-origin:left center;animation:bk-turn 1.2s cubic-bezier(.45,.05,.3,1) forwards}
+.bk-leaf .bk-page{width:100%;left:0;backface-visibility:hidden}
+.bk-front{border-radius:0 8px 8px 0;box-shadow:inset 28px 0 32px -18px #0006,0 0 24px #0003}
+.bk-back{transform:rotateY(180deg);border-radius:8px 0 0 8px;box-shadow:inset -28px 0 32px -18px #0006,0 0 24px #0003}
+.book::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;z-index:3;background:#0004;pointer-events:none}
+.bk-arrows{position:absolute;right:20px;bottom:16px;z-index:4;display:flex;gap:8px}
+.bk-arrows button{width:40px;height:40px;border-radius:50%;border:1px solid var(--navy);background:#fffaf0;color:var(--navy);cursor:pointer;transition:.3s}
+.bk-arrows button:hover{background:var(--navy);color:#fff}
+@keyframes bk-turn{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
+
+/* ===== Band kitaab aur cover ===== */
+.book{transition:transform 1.3s ease,background-color .2s .5s,border-color .2s .5s,box-shadow .5s .8s}
+.book:not(.open){transform:translateX(-25%);background:transparent;border-color:transparent;box-shadow:none;transition:none}
+.book:not(.open) .bk-left,.book:not(.open)::after,.book:not(.open) .bk-arrows{visibility:hidden}
+.book .bk-left,.book .bk-arrows,.book::after{transition:visibility 0s 1.3s}
+.book:not(.open) .bk-right{visibility:hidden}
+.bk-cover{position:absolute;top:-10px;bottom:-14px;left:50%;width:calc(50% + 10px);z-index:5;transform-style:preserve-3d;transform-origin:left center;transition:transform 1.3s ease,visibility 0s 1.35s}
+.book.open .bk-cover{transform:rotateY(-180deg);visibility:hidden}
+.bk-face{position:absolute;inset:0;backface-visibility:hidden}
+.bk-lid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;width:100%;height:100%;padding:28px;cursor:pointer;color:#fff;border:0;border-left:16px solid #45091a;border-radius:6px 16px 16px 6px;background:linear-gradient(135deg,#8a1c34,#6b1426 55%,#45091a);box-shadow:0 24px 44px #0c214255;font-family:Poppins,sans-serif}
+.bk-lid::before{content:"";position:absolute;inset:14px;border:2px solid var(--gold);border-radius:10px;pointer-events:none}
+.bk-lid img{width:78%;max-width:250px;background:#fff;border-radius:12px;padding:14px;border:3px solid var(--gold)}
+.bk-lid b{font:700 1.5rem/1.2 "Playfair Display",serif;color:#f3d99b}
+.bk-lid span{border:1px solid var(--gold);border-radius:30px;padding:6px 18px;font-size:.72rem;font-weight:600;text-transform:uppercase}
+.bk-cover .bk-inside{width:100%;left:0;transform:rotateY(180deg);border-radius:8px 0 0 8px;border:10px solid var(--maroon);border-right:0;border-bottom-width:14px}
+@media(max-width:900px){.bk-lid{gap:10px;padding:18px}.bk-lid b{font-size:1rem}}
+
+/* Kitaab ki photo */
+.bk-figure{height:100%;display:flex;flex-direction:column;justify-content:center;padding:22px 22px 66px}
+.bk-figure .bk-photo{flex:1;min-height:0;padding:0;object-fit:contain}
+.bk-figure figcaption{margin-top:6px;text-align:center;font-size:.66rem;color:#888}
+
+/* Research heading */
+.rs-head{text-align:center;margin-bottom:30px}
+.rs-head span{display:block;font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8a6a24;margin-bottom:8px}
+.rs-head h2{font-size:clamp(1.6rem,3.2vw,2.5rem);font-weight:700;line-height:1.2;margin:0}
+.rs-head h2 strong{display:block;font-weight:800;color:var(--maroon)}
+.rs-head h2::after{content:"";display:block;width:70px;height:3px;background:var(--gold);margin:14px auto 12px}
+.rs-head p{font-size:.88rem;color:#666}
+
+/* Why Choose Awasthi */
+.why-head{text-align:center;margin-bottom:30px}
+.why-head span{display:block;font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8a6a24;margin-bottom:8px}
+.why-head h2{margin:0;font-size:clamp(1.7rem,3.2vw,2.5rem)}
+.why-head h2 strong{color:var(--maroon)}
+.why-head h2::after{content:"";display:block;width:70px;height:3px;background:var(--gold);margin:14px auto 0}
+.why-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.why-card{position:relative;overflow:hidden;padding:28px 22px;background:#fff;border:1px solid #eadfc6;border-bottom:4px solid var(--gold);border-radius:20px;box-shadow:0 8px 24px #0c214212;transition:.3s}
+.why-card em{position:absolute;top:10px;right:16px;font:700 2.6rem "Playfair Display",serif;color:#d4ac5a55}
+.why-card i{display:grid;place-items:center;width:58px;height:58px;margin-bottom:18px;border-radius:50%;background:#f8f2e6;font-style:normal;font-size:1.6rem}
+.why-card h3{font-size:1.15rem;margin-bottom:8px}
+.why-card p{font-size:.83rem;line-height:1.55;color:#555}
+.why-card:hover{transform:translateY(-8px);background:var(--maroon);box-shadow:0 18px 34px #6b142640}
+.why-card:hover h3,.why-card:hover p{color:#fff}
+@media(max-width:1000px){.why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.why-grid{grid-template-columns:1fr}}
